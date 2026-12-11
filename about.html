@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="beige">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>about me · Malina Molnar</title>
+<meta name="description" content="About Malina Molnar, AI engineer: experience, education, papers and patents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"beige");document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html">~/malina_molnar</a>
+<nav aria-label="Main"><a href="index.html">home</a><a href="about.html" aria-current="page">about me</a><a href="blog.html">blog</a><a href="readings.html">readings</a><button id="theme" type="button" aria-label="Switch colour theme">dark</button></nav>
+</header>
+<main>
+
+<h1>Experience</h2>
+<dl class="cv">
+
+<dt>Nov 2025 – May 2026</dt><dd><strong>AI Research Engineer</strong>, strongbytes.ai
+<ul class="points">
+<li>Led research on LLM output evaluation by designing and implementing 5+ novel quantitative metrics, reducing manual review effort for safety and quality</li>
+<li>Implemented quantitative metrics such as role misuse, manipulation and harmfulness assessment, and ensured the results were reproducible</li>
+<li>Wrote blog articles based on the technical implementations of the metrics</li>
+</ul></dd>
+
+<dt>Sep 2024 – Aug 2025</dt><dd><strong>Research Assistant</strong>, IBM Research Zürich
+<ul class="points">
+<li>Prototyped and designed a Python framework for data curation, analysis and synthetic data generation using LLMs</li>
+<li>Built an interactive LLM-powered data exploration web app that curated scientific records via natural-language queries</li>
+<li>Experimented with novel data extraction methods using web scraping to enhance data onboarding for a research repository</li>
+<li>Generated synthetic tandem mass spectroscopy data to test a molecular structure elucidation model on Vela, IBM’s cloud-native supercomputer</li>
+<li>Co-authored 2 paper preprints: a <a href="https://arxiv.org/pdf/2504.02486">position paper on scientific data</a> and a <a href="https://arxiv.org/pdf/2502.15718">paper on data curation</a></li>
+</ul></dd>
+
+<dt>Jul 2021 – Aug 2024</dt><dd><strong>Data Scientist</strong>, Robert Bosch Romania
+<ul class="points">
+<li>Developed deep learning models for anomaly detection in time series to identify defects in industrial hardware, training on millions of sensor readings</li>
+<li>Improved the reliability of an Azure-based ML pipeline processing 100M+ sensor records by building automated tests and reproducible experiment tracking</li>
+<li>Developed data preprocessing and evaluation notebooks on Databricks that handled large amounts of data using PySpark</li>
+<li>Coached 2 other business units on the technical details of our solution, as their point of contact for questions</li>
+<li>Ran internal trainings on how to implement and monitor machine learning algorithms on Databricks</li>
+<li>Received “Bosch Inventor of the Year 2023” for the number of submitted ideas</li>
+</ul></dd>
+
+<dt>Oct 2023 – Jan 2024</dt><dd><strong>Teaching Assistant</strong>, Babeș-Bolyai University
+<ul class="points">
+<li>Supervised the laboratories of the undergraduate course “The Fundamentals of Programming”</li>
+<li>Graded first-year students’ homework and helped them improve their solutions</li>
+</ul></dd>
+
+<dt>Oct 2020 – Jun 2021</dt><dd><strong>Undergraduate Scholarship Fellow</strong>, Robert Bosch Romania
+<ul class="points">
+<li>Researched using PCA to decompose MNIST images and generate new image permutations from the main components, exploring alternative ways of generating synthetic data</li>
+</ul></dd>
+
+<dt>Oct 2020 – Mar 2021</dt><dd><strong>Data Engineering Intern</strong>, Neuroscience Chair of Babeș-Bolyai University
+<ul class="points">
+<li>Improved MATLAB data processing pipelines for fNIRS data by modularizing the code and improving test coverage</li>
+</ul></dd>
+
+<dt>Jul 2020 – Sep 2020</dt><dd><strong>Business Intelligence Intern</strong>, MHP Consulting Romania
+<ul class="points">
+<li>Built a dashboard used to track business trips and expenses for 200+ employees</li>
+<li>Built the frontend with SAP Lumira, backed by SAP HANA for database queries</li>
+</ul></dd>
+
+<dt>Apr 2020 – Jun 2020</dt><dd><strong>Machine Learning Intern</strong>, Romanian Institute of Science and Technology
+<ul class="points">
+<li>Researched the impact of noise initialization and weight pruning on the performance of neural networks</li>
+<li>Implemented the backpropagation algorithm and a vanilla neural network by hand</li>
+</ul></dd>
+
+</dl>
+
+<h2>Education</h2>
+<dl class="cv">
+
+
+<dt>2023 – 2024</dt><dd><strong>Postgraduate studies in Quantum Computing and Communications</strong>, Babeș-Bolyai University
+</dd>
+
+<dt>2021 – 2023</dt><dd><strong>MSc Software Engineering</strong>, Babeș-Bolyai University
+<ul class="points">
+Master’s thesis: “EEG-based Emotion Classification using Transfer Learning”
+</ul></dd>
+
+<dt>2018 – 2021</dt><dd><strong>BSc Computer Science</strong>, Babeș-Bolyai University
+<ul class="points">
+Bachelor’s thesis:“Spike Train Distances”
+</ul></dd>
+</dl>
+
+<h3>Paper preprints</h3>
+<ol class="refs">
+<li>Graziani, M., Foncubierta, A., Christofidellis, D., Espejo-Morales, I., Molnar, M., Alberts, M., … &amp; Born, J. (2025). <a href="https://arxiv.org/pdf/2504.02486"><strong>We Need Improved Data Curation and Attribution in AI for Scientific Discovery</strong></a>. <em>arXiv preprint arXiv:2504.02486</em>.</li>
+<li>Graziani, M., Molnar, M., Morales, I. E., Cadow-Gossweiler, J., &amp; Laino, T. (2025). <a href="https://arxiv.org/pdf/2502.15718"><strong>Making sense of data in the wild: Data analysis automation at scale</strong></a>. <em>arXiv preprint arXiv:2502.15718</em>.</li>
+</ol>
+
+<h2>Languages</h2>
+<dl class="cv">
+<dt>Romanian</dt><dd>Native</dd>
+<dt>English</dt><dd>Full working proficiency <span class="muted">(Certificate in Advanced English, C2)</span></dd>
+<dt>German</dt><dd>Full working proficiency <span class="muted">(Deutsches Sprachdiplom Stufe II, C1)</span></dd>
+<dt>French</dt><dd>Beginner <span class="muted">(A2)</span></dd>
+</dl>
+</main>
+<footer>© 2026 Malina Molnar</footer>
+<script src="theme.js"></script>
+</body>
+</html>

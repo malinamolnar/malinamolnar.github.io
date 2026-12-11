@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="beige">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Books · Your Name</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"beige");document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html">~/yourname</a>
+<nav aria-label="Main"><a href="index.html">home</a><a href="about.html">about me</a><a href="blog.html">blog</a><a href="readings.html" aria-current="page">readings</a><button id="theme" type="button" aria-label="Switch colour theme">dark</button></nav>
+</header>
+<main>
+<h1>Books</h1>
+<p>Books on my shelf. Filter by domain and language. In the bubbles view, books with the same domain share a colour.</p>
+<div class="filter-groups" id="filters" hidden>
+<div class="filters" id="f-domain" role="group" aria-label="Filter by domain"><span class="flabel">domain</span></div>
+<div class="filters" id="f-lang" role="group" aria-label="Filter by language"><span class="flabel">language</span></div>
+<div class="filters views" id="views" role="group" aria-label="Choose view"><span class="flabel">view</span><button type="button" data-v="list">list</button><button type="button" data-v="bubbles">bubbles</button></div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<ul class="books" id="books"></ul>
+<noscript><p>This page needs JavaScript to show the book list.</p></noscript>
+</main>
+<footer>© 2026 Your Name</footer>
+<script src="theme.js"></script>
+<script>
+// The list is built from the CSV below. Only the columns Name, Author,
+// Language and domain are used; every other column is ignored.
+var CSV_FILE = "data/books.csv";
+
+function parseCSV(text) {
+  var rows = [], row = [], cell = "", inQ = false, i, c;
+  text = text.replace(/^﻿/, "");
+  for (i = 0; i < text.length; i++) {
+    c = text[i];
+    if (inQ) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else inQ = false; }
+      else cell += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function splitList(s, sep, upper) {            // "DE, FR, IT" -> ["DE","FR","IT"]
+  var out = [];
+  (s || "").split(sep).forEach(function (t) {
+    t = t.trim(); t = upper ? t.toUpperCase() : t.toLowerCase();
+    if (t && out.indexOf(t) < 0) out.push(t);
+  });
+  return out;
+}
+
+function loadBooks(text) {
+  var rows = parseCSV(text), head = rows.shift().map(function (h) { return h.trim().toLowerCase(); });
+  var col = function (n) { return head.indexOf(n); };
+  var iN = col("name"), iA = col("author"), iD = col("domain"), iL = col("language");
+  var books = [];
+  rows.forEach(function (r) {
+    var name = (r[iN] || "").replace(/\s+/g, " ").trim();
+    if (!name) return;
+    books.push({
+      name: name,
+      author: (r[iA] || "").replace(/\s+/g, " ").trim(),
+      tags: splitList(r[iD], "&", false),      // "science&art" = two domains
+      langs: splitList(r[iL], ",", true)       // "DE, FR, IT" = three languages
+    });
+  });
+  return books;
+}
+
+function el(tag, text, cls) {
+  var e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+// one hue per domain (in alphabetical order); books with two domains get a split bubble
+var PALETTE = [205, 345, 95, 270, 32, 170, 235, 120];
+
+function render(books) {
+  var $ = function (id) { return document.getElementById(id); };
+  var list = $("books"), groups = $("filters"), views = $("views"), count = $("count"),
+      tags = [], langs = [], state = { d: "all", l: "all" };
+
+  books.forEach(function (b) {
+    b.tags.forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); });
+    b.langs.forEach(function (t) { if (langs.indexOf(t) < 0) langs.push(t); });
+  });
+  tags.sort(); langs.sort();
+  // language buttons: these come first, in this order; the rest stay alphabetical
+  var LANG_FIRST = ["EN", "DE"];
+  langs = LANG_FIRST.filter(function (l) { return langs.indexOf(l) >= 0; })
+    .concat(langs.filter(function (l) { return LANG_FIRST.indexOf(l) < 0; }));
+  function hue(t) { return PALETTE[tags.indexOf(t) % PALETTE.length]; }
+
+  books.forEach(function (b) {
+    b.dKeys = b.tags.length ? b.tags : ["untagged"];
+    b.lKeys = b.langs.length ? b.langs : ["unknown"];
+    var li = document.createElement("li"), d = el("div", "", "main");
+    d.appendChild(el("strong", b.name));
+    if (b.author) d.appendChild(el("p", b.author));
+    li.appendChild(d);
+
+    var bub = el("div", "", "bubble");
+    if (b.tags.length) {
+      bub.style.setProperty("--h", hue(b.tags[0]));
+      if (b.tags[1]) bub.style.setProperty("--h2", hue(b.tags[1]));
+    } else bub.classList.add("plain");
+    bub.appendChild(el("strong", b.name));
+    if (b.author) bub.appendChild(el("small", b.author));
+    li.appendChild(bub);
+
+    b.li = li; list.appendChild(li);
+  });
+
+  function addButtons(container, key, values, withDot) {
+    ["all"].concat(values).forEach(function (v) {
+      var btn = el("button", ""); btn.type = "button"; btn.dataset.k = key; btn.dataset.f = v;
+      if (withDot && v !== "all") {            // colour key, visible in the bubbles view
+        var dot = el("i", "", v === "untagged" ? "dot plain" : "dot");
+        if (v !== "untagged") dot.style.setProperty("--h", hue(v));
+        btn.appendChild(dot);
+      }
+      btn.appendChild(document.createTextNode(v));
+      container.appendChild(btn);
+    });
+  }
+  addButtons($("f-domain"), "d", tags.concat(books.some(function (b) { return !b.tags.length; }) ? ["untagged"] : []), true);
+  addButtons($("f-lang"), "l", langs.concat(books.some(function (b) { return !b.langs.length; }) ? ["unknown"] : []), false);
+
+  function update() {
+    var n = 0;
+    books.forEach(function (b) {
+      var show = (state.d === "all" || b.dKeys.indexOf(state.d) > -1) &&
+                 (state.l === "all" || b.lKeys.indexOf(state.l) > -1);
+      b.li.hidden = !show; if (show) n++;
+    });
+    [].forEach.call(document.querySelectorAll("#f-domain button, #f-lang button"), function (btn) {
+      btn.setAttribute("aria-pressed", state[btn.dataset.k] === btn.dataset.f);
+    });
+    count.textContent = n ? n + " of " + books.length + " books" : "No books match these filters.";
+  }
+
+  function setView(v) {
+    list.classList.toggle("bubbles", v === "bubbles");
+    document.body.classList.toggle("is-bubbles", v === "bubbles");
+    [].forEach.call(views.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.dataset.v === v); });
+    try { localStorage.setItem("booksView", v); } catch (e) {}
+  }
+
+  [$("f-domain"), $("f-lang")].forEach(function (row) {
+    row.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      state[b.dataset.k] = b.dataset.f; update();
+    });
+  });
+  views.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (b) setView(b.dataset.v);
+  });
+  groups.hidden = false;
+  update();
+  var saved = "list"; try { saved = localStorage.getItem("booksView") || "list"; } catch (e) {}
+  setView(saved === "bubbles" ? "bubbles" : "list");
+}
+
+fetch(CSV_FILE, { cache: "no-cache" })
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(function (t) { render(loadBooks(t)); })
+  .catch(function () {
+    document.getElementById("count").textContent =
+      "Could not load " + CSV_FILE + ". If you opened this file directly from disk, run a local server instead (python3 -m http.server).";
+  });
+</script>
+</body>
+</html>

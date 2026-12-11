@@ -1,0 +1,104 @@
+/* Palette follows shibui's approach: one base colour, the rest derived from it. */
+:root{
+  --bg-h:0; --bg-s:0%; --bg-l:100%;
+  --bg:hsl(var(--bg-h) var(--bg-s) var(--bg-l));
+  --bg2:hsl(0 0% 96%);
+  --border:hsl(0 0% 86%);
+  --text:hsl(0 0% 12%);
+  --muted:hsl(0 0% 38%);
+  --accent:hsl(162 38% 26%);
+  --glow:hsl(162 38% 26% / .25);
+  --font:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+[data-theme="dark"]{
+  --bg-h:36; --bg-s:7%; --bg-l:11%;
+  --bg2:hsl(36 7% 15%);
+  --border:hsl(36 6% 24%);
+  --text:hsl(40 18% 86%);
+  --muted:hsl(40 8% 62%);
+  --accent:hsl(156 34% 68%);
+  --glow:hsl(156 34% 68% / .35);
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:400 .95rem/1.7 var(--font);padding:0 1.25rem}
+header.top,main,footer{max-width:42rem;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;align-items:baseline;padding:1.75rem 0 1rem;border-bottom:1px solid var(--border)}
+.brand{font-weight:600;color:var(--text);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:baseline}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}
+nav a[aria-current="page"]{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.3em}
+button{font:inherit;color:var(--muted);background:none;border:1px solid var(--border);border-radius:3px;padding:0 .5rem;cursor:pointer}
+button:hover{color:var(--accent);border-color:var(--accent)}
+a{color:var(--accent);text-underline-offset:.2em}
+a:hover{text-shadow:0 0 10px var(--glow)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{padding:2.5rem 0 3rem}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 1rem;font-weight:600}
+h2{font-size:1.1rem;margin:2.5rem 0 .75rem;font-weight:600}
+p{margin:0 0 1rem}
+.avatar{display:block;border-radius:50%;object-fit:cover;border:1px solid var(--border);margin-bottom:1.25rem}
+ul{list-style:none;margin:0;padding:0}
+.entries li{display:grid;grid-template-columns:6.5rem 1fr;gap:0 1rem;padding:.6rem 0;border-top:1px solid var(--border)}
+.entries li:last-child{border-bottom:1px solid var(--border)}
+.entries time{color:var(--muted)}
+.entries p{margin:0;color:var(--muted)}
+.cv{display:grid;grid-template-columns:7.5rem 1fr;gap:0 1rem;margin:0}
+.cv dt{color:var(--muted);padding:.6rem 0;border-top:1px solid var(--border)}
+.cv dd{margin:0;padding:.6rem 0;border-top:1px solid var(--border)}
+.cv dd p{margin:0;color:var(--muted)}
+.cv dd .points,.post .points{list-style:disc;padding-left:1.1rem;margin:.3rem 0 0;color:var(--muted)}
+.cv dd .points li,.post .points li{margin-bottom:.2rem}
+h3{font-size:.95rem;font-weight:600;margin:1.25rem 0 .5rem}
+.refs{margin:0;padding-left:1.4rem}
+.refs li{margin-bottom:.6rem}
+.muted{color:var(--muted)}
+.social a{display:inline-flex;align-items:center}
+.social .icon{flex-shrink:0;margin-right:.75rem;vertical-align:-3px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1rem}
+figure{margin:0}
+.tile{aspect-ratio:4/3;background:var(--bg2);border:1px solid var(--border)}
+figcaption{color:var(--muted);font-size:.85rem;margin-top:.35rem}
+.links li{display:grid;grid-template-columns:6.5rem 1fr;gap:0 1rem;padding:.5rem 0;border-top:1px solid var(--border)}
+.links li:last-child{border-bottom:1px solid var(--border)}
+.links span{color:var(--muted)}
+footer{padding:1.5rem 0 2.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+::selection{background:var(--border)}
+@media (max-width:30rem){.entries li,.cv,.links li{grid-template-columns:1fr}.cv dt{padding-bottom:0;border-bottom:0}.cv dd{border-top:0;padding-top:0}}
+
+
+.subscribe-wrap{text-align:center;margin-top:3.5rem}
+
+.meta{color:var(--muted);margin:0 0 1.5rem}
+.post{margin-top:1.5rem}
+
+/* Books page: bubbles view */
+[hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.75rem 1.5rem;margin:1.5rem 0 .5rem}
+.bar .filters,.bar .views{margin:0}
+.views{display:flex;gap:.5rem}
+.filter-groups{display:flex;flex-direction:column;gap:1rem;margin:1.5rem 0 1rem}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.flabel{color:var(--muted);margin-right:.4rem}
+.filters button{display:inline-flex;align-items:center}
+.filters button[aria-pressed="true"],.views button[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+:root{--bub-s:42%;--bub-l:80%;--bub-bl:62%}
+[data-theme="dark"]{--bub-s:26%;--bub-l:25%;--bub-bl:40%}
+.dot{display:none;width:.65em;height:.65em;border-radius:50%;margin-right:.45rem;background:hsl(var(--h) 55% 52%);border:1px solid hsl(var(--h) 45% 32%)}
+.dot.plain{background:var(--bg2);border-color:var(--muted)}
+.is-bubbles .dot{display:inline-block}
+.books .bubble{display:none}
+.books.bubbles{display:flex;flex-wrap:wrap;gap:.6rem;border-bottom:0}
+.books.bubbles li{display:block;padding:0;border:0}
+.books.bubbles .main,.books.bubbles .read{display:none}
+.books.bubbles .bubble{display:flex;flex-direction:column;align-items:center;gap:.1rem;max-width:16rem;padding:.55rem 1.1rem;text-align:center;line-height:1.35;color:var(--text);border-radius:1.6rem;border:1px solid hsl(var(--h) var(--bub-s) var(--bub-bl));background:linear-gradient(135deg,hsl(var(--h) var(--bub-s) var(--bub-l)) 50%,hsl(var(--h2,var(--h)) var(--bub-s) var(--bub-l)) 50%);transition:transform .15s}
+.books.bubbles .bubble.plain{background:var(--bg2);border-color:var(--border)}
+.books.bubbles .bubble:hover{transform:translateY(-2px)}
+.bubble strong{font-size:.9rem}
+.bubble small{font-size:.78rem;opacity:.8}
+.bubble em{font-style:normal;font-size:.78rem;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.books.bubbles .bubble{transition:none}}
+.intro{text-align:justify;hyphens:auto}
+.pyear{display:block;color:var(--muted);font-size:.85rem}
